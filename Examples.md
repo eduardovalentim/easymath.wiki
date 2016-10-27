@@ -6,7 +6,7 @@
  
 ```java
 import java.math.BigDecimal;
-import br.com.easymath.annotations.Formula;
+import com.github.eduardovalentim.easymath.annotations.Formula;
 
 public abstract class Algebra {
 
@@ -21,7 +21,7 @@ public abstract class Algebra {
 2) Compile the code (of course you'll need setup) and see an **automagically** implementation of the abstract class `Algebra`.
 
 ```java
-import static br.com.easymath.Numbers.*;
+import static com.github.eduardovalentim.easymath.Numbers.*;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
@@ -31,10 +31,10 @@ import javax.annotation.Generated;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import br.com.easymath.FunctionCatalog;
-import br.com.easymath.functions.CoreFunctionCatalog;
+import com.github.eduardovalentim.easymath.FunctionCatalog;
+import com.github.eduardovalentim.easymath.functions.CoreFunctionCatalog;
 
-@Generated("br.com.easymath.processor.mathematical.MathematicalProcessor")
+@Generated("com.github.eduardovalentim.easymath.processor.mathematical.MathematicalProcessor")
 @SuppressWarnings({ "all", "warnings", "unchecked", "unused", "cast" })
 public class AlgebraMath extends Algebra {
 
@@ -169,7 +169,7 @@ public class AlgebraMath extends Algebra {
 
 ```java
 import java.math.BigDecimal;
-import br.com.easymath.annotations.Formula;
+import com.github.eduardovalentim.easymath.annotations.Formula;
 
 public abstract class Trigonometry {
 
@@ -196,7 +196,7 @@ public abstract class Trigonometry {
 ```java
 import static br.com.easymath.Numbers.toDouble;
 import java.math.MathContext;
-import br.com.easymath.Function;
+import com.github.eduardovalentim.easymath.Function;
 
 public class SinFunction implements Function<Number> {
 
@@ -217,7 +217,7 @@ public class SinFunction implements Function<Number> {
 
 import static br.com.easymath.Numbers.toDouble;
 import java.math.MathContext;
-import br.com.easymath.Function;
+import com.github.eduardovalentim.easymath.Function;
 
 public class CosFunction implements Function<Number> {
 
