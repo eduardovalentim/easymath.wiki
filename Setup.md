@@ -49,18 +49,6 @@
 
 **REFERENCE:** If you need more examples how to configure this plugin go to [Build Helper Maven Plugin Usage](http://www.mojohaus.org/build-helper-maven-plugin/usage.html)
 
-3) In every module that need code generation add to `src/main/resources` the following file:
-
-```
-\META-INF\
-    \services\
-        \javax.annotation.processing.Processor
-```
-
-**NOTE:** Put inside the file `javax.annotation.processing.Processor` the content `com.github.eduardovalentim.easymath.processor.mathematical.MathematicalProcessor`
-
-**REFERENCE:** If you have interest to know more about this, take a look at [Creating Extensible Applications](https://docs.oracle.com/javase/tutorial/ext/basics/spi.html)
-
 3) Cross your fingers and do a `BUILD SUCCESS`
 
 ```console
