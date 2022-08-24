@@ -2,7 +2,7 @@
 
 ## Using Maven
 
-1) In your pom.xml add two more dependencies. Remember to replace `${easymath.version}` with latest version.
+1) In your pom.xml add two more dependencies. Remember to replace `${easymath.version}` with the latest version.
 
 ```xml
 	<dependencies>
@@ -47,9 +47,16 @@
 	</plugin>
 ```
 
-**REFERENCE:** If you need more examples how to configure this plugin go to [Build Helper Maven Plugin Usage](http://www.mojohaus.org/build-helper-maven-plugin/usage.html)
+**REFERENCE:** If you need more examples of how to configure this plugin go to [Build Helper Maven Plugin Usage](http://www.mojohaus.org/build-helper-maven-plugin/usage.html)
 
-3) Cross your fingers and do a `BUILD SUCCESS`
+3) To get the source code generation working correctly, execute these commands below at the root of your project.
+
+```console
+mkdir -p src/main/resources/META-INF/services
+echo "com.github.eduardovalentim.easymath.processor.mathematical.MathematicalProcessor" > src/main/resources/META-INF/services/javax.annotation.processing.Processor
+```
+
+4) Cross your fingers and do a `BUILD SUCCESS`
 
 ```console
 mvn clean install
