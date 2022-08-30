@@ -2,23 +2,23 @@
 
 ## Algebra
 
-1) Define the @Formula you need in a abstract method:
+1) Define the @Formula you need in an interface method:
  
 ```java
 import java.math.BigDecimal;
 import com.github.eduardovalentim.easymath.annotations.Formula;
 
-public abstract class Algebra {
+public interface Algebra {
 
 	@Formula("(a ^ 3) + (b ^ 3)")
-	public abstract double cubesSum(Number... args);
+	public double cubesSum(Number... args);
 
 	@Formula("(a + b) * ((a ^ 2) - (a * b) + (b ^ 2))")
-	public abstract BigDecimal cubesSumExpansion(Number... args);
+	public BigDecimal cubesSumExpansion(Number... args);
 }
 ```
 
-2) Compile the code (of course you'll need setup) and see an **automagically** implementation of the abstract class `Algebra`.
+2) Compile the code (of course you'll need setup) and see an **automagically** implementation of the interface `Algebra`.
 
 ```java
 import static com.github.eduardovalentim.easymath.Numbers.*;
@@ -35,10 +35,11 @@ import com.github.eduardovalentim.easymath.FunctionCatalog;
 import com.github.eduardovalentim.easymath.functions.CoreFunctionCatalog;
 
 @Generated("com.github.eduardovalentim.easymath.processor.mathematical.MathematicalProcessor")
-@SuppressWarnings({ "all", "warnings", "unchecked", "unused", "cast" })
-public class AlgebraMath extends Algebra {
+@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast"})
+public class AlgebraImpl implements Algebra {
 
-	private static Logger logger = LoggerFactory.getLogger(AlgebraMath.class);
+	private static MessageFactory factory = new MessageFormatMessageFactory();
+	private static Logger logger = LogManager.getLogger(AlgebraImpl.class, factory);
 
 	private static final java.math.BigDecimal BD2 = new BigDecimal("2");
 	private static final double D3 = 3D;
@@ -47,10 +48,9 @@ public class AlgebraMath extends Algebra {
 
 	/**
 	 * Public constructor with catalog customization
-	 * 
 	 * @param catalogs
 	 */
-	public AlgebraMath(FunctionCatalog... catalogs) {
+        public AlgebraImpl(FunctionCatalog... catalogs) {
 		/*
 		 * Method protection
 		 */
@@ -63,7 +63,10 @@ public class AlgebraMath extends Algebra {
 	}
 
 	/**
-	 * Formula: cubesSum=(a ^ 3) + (b ^ 3)
+	 * The implementation of the formula: (a ^ 3) + (b ^ 3)
+	 * 
+	 * @param inputs The inputs for calculation
+	 * @return the result of the calculation
 	 */
 	@Override
 	public double cubesSum(Number... inputs) {
@@ -85,10 +88,16 @@ public class AlgebraMath extends Algebra {
 	}
 
 	/**
-	 * Formula: cubesSum=(a ^ 3) + (b ^ 3)
+	 * The implementation of the formula: (a ^ 3) + (b ^ 3)
+	 * 
+	 * @param a The a input
+	 * @param b The b input
+	 * @return the result of the calculation
 	 */
-	public double cubesSum(double a, double b) {
-		logger.trace("Entering with arguments: {}", new Object[] { a, b });
+	protected double cubesSum(double a, double b) {
+		logger.debug(
+				"Resolving expression (a ^ 3) + (b ^ 3) with ({0, number, #.##########} ^ 3) + ({1, number, #.##########} ^ 3)",
+				a, b);
 		/*
 		 * Function precision and rounding mode definition
 		 */
@@ -97,17 +106,32 @@ public class AlgebraMath extends Algebra {
 		 * Function resolution
 		 */
 		double r1 = toDouble(catalog.solve("pow", mc, a, D3), 0);
+		logger.trace(
+				"Resolving operation a^3 with {0, number, #.##########}^{1, number, #.##########} = {2, number, #.##########}",
+				a, D3, r1);
 		double r2 = toDouble(catalog.solve("pow", mc, b, D3), 0);
+		logger.trace(
+				"Resolving operation b^3 with {0, number, #.##########}^{1, number, #.##########} = {2, number, #.##########}",
+				b, D3, r2);
 		double r0 = r1 + r2;
+		logger.trace(
+				"Resolving operation (a^3)+(b^3) with {0, number, #.##########}+{1, number, #.##########} = {2, number, #.##########}",
+				r1, r2, r0);
+		// ensure the necessary precision
+		logger.trace("Rounding the result {0, number, #.##########}", r0);
+		r0 = round(r0, mc);
 		/*
 		 * Result
 		 */
-		logger.trace("Exiting...");
+		logger.debug("Returning {0, number, #.#######} as the result!", r0);
 		return r0;
 	}
 
 	/**
-	 * Formula: cubesSumExpansion=(a + b) * ((a ^ 2) - (a * b) + (b ^ 2))
+	 * The implementation of the formula: (a + b) * ((a ^ 2) - (a * b) + (b ^ 2))
+	 * 
+	 * @param inputs The inputs for calculation
+	 * @return the result of the calculation
 	 */
 	@Override
 	public java.math.BigDecimal cubesSumExpansion(Number... inputs) {
@@ -129,10 +153,16 @@ public class AlgebraMath extends Algebra {
 	}
 
 	/**
-	 * Formula: cubesSumExpansion=(a + b) * ((a ^ 2) - (a * b) + (b ^ 2))
+	 * The implementation of the formula: (a + b) * ((a ^ 2) - (a * b) + (b ^ 2))
+	 * 
+	 * @param a The a input
+	 * @param b The b input
+	 * @return the result of the calculation
 	 */
-	public java.math.BigDecimal cubesSumExpansion(java.math.BigDecimal a, java.math.BigDecimal b) {
-		logger.trace("Entering with arguments: {}", new Object[] { a, b });
+	protected java.math.BigDecimal cubesSumExpansion(java.math.BigDecimal a, java.math.BigDecimal b) {
+		logger.debug(
+				"Resolving expression (a + b) * ((a ^ 2) - (a * b) + (b ^ 2)) with ({0, number, #.##########} + {1, number, #.##########}) * (({0, number, #.##########} ^ 2) - ({0, number, #.##########} * {1, number, #.##########}) + ({1, number, #.##########} ^ 2))",
+				a, b);
 		/*
 		 * Method protection block
 		 */
@@ -148,113 +178,56 @@ public class AlgebraMath extends Algebra {
 		 * Function resolution
 		 */
 		java.math.BigDecimal r1 = a.add(b, mc);
+		logger.trace(
+				"Resolving operation a+b with {0, number, #.##########}+{1, number, #.##########} = {2, number, #.##########}",
+				a, b, r1);
 		java.math.BigDecimal r4 = toBigDecimal(catalog.solve("pow", mc, a, BD2), 0);
+		logger.trace(
+				"Resolving operation a^2 with {0, number, #.##########}^{1, number, #.##########} = {2, number, #.##########}",
+				a, BD2, r4);
 		java.math.BigDecimal r5 = a.multiply(b, mc);
+		logger.trace(
+				"Resolving operation a*b with {0, number, #.##########}*{1, number, #.##########} = {2, number, #.##########}",
+				a, b, r5);
 		java.math.BigDecimal r3 = r4.subtract(r5, mc);
+		logger.trace(
+				"Resolving operation (a^2)-(a*b) with {0, number, #.##########}-{1, number, #.##########} = {2, number, #.##########}",
+				r4, r5, r3);
 		java.math.BigDecimal r6 = toBigDecimal(catalog.solve("pow", mc, b, BD2), 0);
+		logger.trace(
+				"Resolving operation b^2 with {0, number, #.##########}^{1, number, #.##########} = {2, number, #.##########}",
+				b, BD2, r6);
 		java.math.BigDecimal r2 = r3.add(r6, mc);
+		logger.trace(
+				"Resolving operation (a^2)-(a*b)+(b^2) with {0, number, #.##########}+{1, number, #.##########} = {2, number, #.##########}",
+				r3, r6, r2);
 		java.math.BigDecimal r0 = r1.multiply(r2, mc);
+		logger.trace(
+				"Resolving operation (a+b)*((a^2)-(a*b)+(b^2)) with {0, number, #.##########}*{1, number, #.##########} = {2, number, #.##########}",
+				r1, r2, r0);
 		/*
 		 * Result
 		 */
-		logger.trace("Exiting...");
+		logger.debug("Returning {0, number, #.#######} as the result!", r0);
 		return r0;
 	}
 }
 ```
 
-## Trigonometry
+3) If you configure your log subsystem to DEBUG level, you will see extra lines in the output.
 
-1) Define the @Formula you need in a abstract method:
-
-```java
-import java.math.BigDecimal;
-import com.github.eduardovalentim.easymath.annotations.Formula;
-
-public abstract class Trigonometry {
-
-    /**
-     * 
-     * @param args
-     * @return
-     */
-	@Formula("sin(alpha + beta)")
-	public abstract BigDecimal sinAB(Number... args);
-
-    /**
-     * 
-     * @param args
-     * @return
-     */
-	@Formula("sin(alpha) * cos(beta) + sin(beta) * cos(alpha)")
-	public abstract double sinABExpansion(Number... args);
-}
+```console
+[DEBUG] c.g.e.e.t.AlgebraImpl.cubesSum Resolving expression (a ^ 3) + (b ^ 3) with ( 7,3 ^ 3) + ( 3,7 ^ 3)
+[DEBUG] c.g.e.e.t.AlgebraImpl.cubesSum Returning  439,67 as the result!
 ```
 
-2) Implements the `sin` and `cos` function
+If you need a deeper understanding of how the formula is calculated, set the log level to TRACE.
 
-```java
-import static br.com.easymath.Numbers.toDouble;
-import java.math.MathContext;
-import com.github.eduardovalentim.easymath.Function;
-
-public class SinFunction implements Function<Number> {
-
-	public static final SinFunction INSTANCE = new SinFunction();
-	
-	@Override
-	public String name() {
-		return "sin";
-	}
-
-	@Override
-	public Number perform(MathContext mc, Number... inputs) {
-		return Math.sin(toDouble(inputs[0], 0));
-	}
-}
-
-///
-
-import static br.com.easymath.Numbers.toDouble;
-import java.math.MathContext;
-import com.github.eduardovalentim.easymath.Function;
-
-public class CosFunction implements Function<Number> {
-
-	public static final CosFunction INSTANCE = new CosFunction();
-	
-	@Override
-	public String name() {
-		return "cos";
-	}
-
-	@Override
-	public Number perform(MathContext mc, Number... inputs) {
-		return Math.cos(toDouble(inputs[0], 0));
-	}
-
-}
-```
-
-3) Register the functions in a `FunctionCatalog`
-
-```java
-    FunctionCatalog catalog = FunctionCatalog.valueOf(
-       SinFunction.INSTANCE, 
-       CosFunction.INSTANCE
-    );
-```
-
-4) Use your newly created class as you wish, just don`t forget the catalog.
-
-```java
-	@Test
-	public void test() {
-		TrigonometryMath trigonometry = new TrigonometryMath(catalog);
-	
-		BigDecimal actual = trigonometry.sinAB(45, 70);
-		double expected = trigonometry.sinABExpansion(45d, 70d);
-		
-		Assert.assertEquals(expected, actual.doubleValue(), 0.001);
-	}
+```console
+[DEBUG] c.g.e.e.t.AlgebraImpl.cubesSum Resolving expression (a ^ 3) + (b ^ 3) with ( 7,3 ^ 3) + ( 3,7 ^ 3)
+[TRACE] c.g.e.e.t.AlgebraImpl.cubesSum Resolving operation a^3 with  7,3^ 3 =  389,017
+[TRACE] c.g.e.e.t.AlgebraImpl.cubesSum Resolving operation b^3 with  3,7^ 3 =  50,653
+[TRACE] c.g.e.e.t.AlgebraImpl.cubesSum Resolving operation (a^3)+(b^3) with  389,017+ 50,653 =  439,67
+[TRACE] c.g.e.e.t.AlgebraImpl.cubesSum Rounding the result  439,67
+[DEBUG] c.g.e.e.t.AlgebraImpl.cubesSum Returning  439,67 as the result!
 ```
